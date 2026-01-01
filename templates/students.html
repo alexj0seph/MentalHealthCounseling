@@ -1,0 +1,28 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <h1 class="mb-4">Students</h1>
+        <div class="row">
+            {% for s in students %}
+            <div class="col-md-6 col-lg-3">
+                <div class="staff">
+                    <!-- <div class="img-wrap d-flex align-items-stretch"> -->
+                        <!-- <div class="img align-self-stretch" style="background-image: url(/static/images/staff-8.jpg);"></div> -->
+                    <!-- </div> -->
+                    <div class="text pt-3 px-3 pb-4 text-center">
+                        <h3><a href="{% url 'user' s %}">{{ s.first_name|capfirst }} {{ s.last_name|capfirst }}</a></h3>
+                        <div class="faded">
+                            <p>I am an ambitious workaholic, but apart from that, pretty simple person</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container" style='max-width: 500px'>
+        <div class="contact-wrap w-100 p-md-5 p-4">
+            <h3 class="text-center mb-4">Finish Appointment</h3>
+            <form action="{% url 'book-finish' %}" method="post" enctype="multipart/form-data" class="contactForm">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            {{ form }}
+                        </div>
+                    </div>
+                    <input type="hidden" name="bid" value="{{ booking.id }}">
+                    <input type="submit" value="Finish" class="btn btn-primary btn-block">
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

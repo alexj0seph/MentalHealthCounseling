@@ -1,0 +1,96 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <h1 class="mb-4">Bookings</h1>
+        <div class="row">
+            {% for b in bookings %}
+            <div class="col-md-4">
+                <div class="staff">
+                    <div class="text pt-3 px-3 pb-4 text-center">
+                        <div class="d-flex justify-content-between">
+                            <h4 class="ml-3">{{ b.title }}</h4>
+                            <span class="mt-1 small">{{ b.date.date }}</span>
+                        </div>
+                        <div class="mt-2 ml-3 faded text-left">
+                        {% if request.user.type == "counselor" %}
+                            <span class="d-block position mb-2"><a href="{% url 'user' b.student %}">{{ b.student }}</a></span>
+                        {% elif request.user.type == "student" %}
+                            <span class="d-block position mb-2"><a href="{% url 'user' b.counselor %}">{{ b.counselor }}</a></span>
+                        {% else %}
+                            <span class="d-block position mb-2"><a href="{% url 'user' b.counselor %}">Counselor: {{ b.counselor }}</a></span>
+                            <span class="d-block position mb-2"><a href="{% url 'user' b.student %}">Student: {{ b.student }}</a></span>
+                        {% endif %}
+                            {% if b.link %}
+                                <p class="small">Link: {{ b.link }}</p>
+                            {% endif %}
+                                <p>Info: {{ b.reason }}</p>
+                            {% if b.result %}
+                                <p>Summary: {{ b.result }}</p>
+                            {% endif %}
+                            {% if b.file %}
+                                <a href="{{ b.file.url }}" download>Resource: {{ b.filename }}</a>
+                                {% if request.user.is_superuser %}
+                                <form class="mt-2" action="{% url 'update-resource' %}" method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="bid" value="{{ b.id }}">
+                                    <input class="" type="file" name="file" accept="image/*,.pdf" required>
+                                    <input class="btn btn-small btn-success btn-block" type="submit" value="Update Resource">
+                                </form>
+                                {% endif %}
+                            {% endif %}
+                            <br>
+                            <span class="mb-1 small status {{ b.status }}">{{ b.status|upper }}</span>
+                        </div>
+                        {% if request.user.type == "student" %}
+                        <div class="d-flex mt-3 justify-content-center">
+                            {% if b.status == "pending" %}
+                            <form action="{% url 'book-delete' %}" method="post" class="d-inline mr-2">
+                                {% csrf_token %}
+                                <input type="hidden" name="bid" value="{{ b.id }}">
+                                <button type="submit" class="confirm btn btn-danger btn-block">Cancel</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        {% if request.user.type == "counselor" %}
+                        <div class="d-flex mt-3 justify-content-center">
+                            {% if b.status == "pending" %}
+                            <form action="{% url 'book-approve' %}" method="post" class="d-inline mr-2">
+                                {% csrf_token %}
+                                <input type="hidden" name="bid" value="{{ b.id }}">
+                                <button type="submit" class="btn btn-success btn-block">Approve</button>
+                            </form>
+                            {% elif b.status == "approved" or b.status == "linked" %}
+                            <form action="{% url 'book-link' %}" method="post" class="d-flex mt-2 mr-2">
+                                {% csrf_token %}
+                                <input type="hidden" name="bid" value="{{ b.id }}">
+                                <div class="form-group d-inline">
+                                    <input class="form-control d-inline" type="text" name="link" placeholder="Google Meet URL">
+                                </div>
+                                <button type="submit" class="mt-1 ml-2 btn btn-success btn-small" style="height: 65%">Set</button>
+                            </form>
+                            {% endif %}
+                            {% if b.status == "pending" or b.status == "rejected" %}
+                            <form action="{% url 'book-reject' %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="bid" value="{{ b.id }}">
+                                <button type="submit" class="btn btn-danger btn-block">{% if b.status == "pending" %}Reject{% else %}Undo Reject{% endif %}</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        {% if b.status == "linked" %}
+                            <a class="btn btn-primary btn-block" href="{% url 'book-finish' %}?bid={{ b.id }}">Finish</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

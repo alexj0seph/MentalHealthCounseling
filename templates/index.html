@@ -1,0 +1,157 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<div class="hero-wrap">
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-center">
+            <div class="col-md-6 d-flex align-items-end">
+                <div class="text w-100">
+                    <h1 class="mb-4">Counseling For Your Better Life</h1>
+                    {% if quote %}
+                    <p class="mb-4" style="font-size: 20px; color:rgb(112, 19, 19); max-width: 350px">&quot{{ quote }}&quot</p>
+                    {% else %}
+                    <p class="mb-4">A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                    {% endif %}
+                    {% if not request.user.is_authenticated %}
+                    <p><a href="{% url 'register' %}" class="btn btn-primary py-3 px-4">Register</a> <a href="#" class="btn btn-white py-3 px-4">Read more</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="ftco-intro">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-4 d-flex">
+                <div class="intro aside-stretch d-lg-flex w-100">
+                    <div class="icon">
+                        <span class="flaticon-checklist"></span>
+                    </div>
+                    <div class="text">
+                        <h2>100% Confidential</h2>
+                        <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex">
+                <div class="intro color-1 d-lg-flex w-100">
+                    <div class="icon">
+                        <span class="flaticon-employee"></span>
+                    </div>
+                    <div class="text">
+                        <h2>Qualified Team</h2>
+                        <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex">
+                <div class="intro color-2 d-lg-flex w-100">
+                    <div class="icon">
+                        <span class="flaticon-umbrella"></span>
+                    </div>
+                    <div class="text">
+                        <h2>Individual Approach</h2>
+                        <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-7 heading-section text-center">
+                <span class="subheading">Services</span>
+                <h2>How It Works</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 d-flex align-items-stretch">
+                <div class="services-2 text-center">
+                    <div class="icon-wrap">
+                        <div class="number d-flex align-items-center justify-content-center"><span>01</span></div>
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-calendar"></span>
+                        </div>
+                    </div>
+                    <h2>Make Schedule</h2>
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex align-items-stretch">
+                <div class="services-2 text-center">
+                    <div class="icon-wrap">
+                        <div class="number d-flex align-items-center justify-content-center"><span>02</span></div>
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-qa"></span>
+                        </div>
+                    </div>
+                    <h2>Start Discussion</h2>
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex align-items-stretch">
+                <div class="services-2 text-center">
+                    <div class="icon-wrap">
+                        <div class="number d-flex align-items-center justify-content-center"><span>03</span></div>
+                        <div class="icon d-flex align-items-center justify-content-center">
+                            <span class="flaticon-checklist"></span>
+                        </div>
+                    </div>
+                    <h2>Enjoy Plan</h2>
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-no-pb ftco-no-pt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 img img-3 d-flex justify-content-center align-items-center" style="background-image: url(/static/images/about-1.jpg);">
+            </div>
+            <div class="col-md-6 wrap-about px-md-5 py-5 bg-light">
+                <div class="heading-section">
+                    <span class="subheading">Welcome to Counselor</span>
+                    <h2 class="mb-4">Best Counseling Funding Network Worldwide.</h2>
+
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
+                    <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row justify-content-center pb-5 mb-3">
+            <div class="col-md-7 heading-section text-center">
+                <span class="subheading">Price &amp; Plans</span>
+                <h2>Affordable Packages</h2>
+            </div>
+        </div>
+        <div class="block-7 w-100">
+            <div class="text-center">
+                <span class="price"><sup>$</sup> <span class="number">49</span> <sub>/mo</sub></span>
+                <span class="excerpt d-block">For Adults</span>
+
+                <ul class="pricing-text mb-5">
+                    <li><span class="fa fa-check mr-2"></span>Individual Counseling</li>
+                    <li><span class="fa fa-check mr-2"></span>Couples Therapy</li>
+                    <li><span class="fa fa-check mr-2"></span>Family Therapy</li>
+                </ul>
+
+                <a href="{% url 'register' %}" class="btn btn-primary d-block px-2 py-3">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <h1 class="mb-4">Tasks</h1>
+        <div class="row">
+            {% for t in tasks %}
+            <div class="col-md-4">
+                <div class="staff">
+                    <div class="text pt-3 px-2 pb-2 text-center">
+                        <div class="d-flex justify-content-around">
+                            <h3>{{ t.title }}</h3>
+                            <span class="mt-1 small">{{ t.date.date }}</span>
+                        </div>
+                        <div class="mt-2 ml-3 faded text-left">
+                        {% if request.user.type == "counselor" %}
+                        <span class="d-block position mb-2"><a href="{% url 'user' t.student %}">{{ t.student }}</a></span>
+                        {% elif request.user.type == "student" %}
+                        <span class="d-block position mb-2"><a href="{% url 'user' t.counselor %}">{{ t.counselor }}</a></span>
+                        {% else %}
+                        <span class="d-block position mb-2"><a href="{% url 'user' t.counselor %}">Counselor: {{ t.counselor }}</a></span>
+                        <span class="d-block position mb-2"><a href="{% url 'user' t.student %}">Student: {{ t.student }}</a></span>
+                        {% endif %}
+                        <p>{{ t.text }}</p>
+                        <span class="mb-4 small status {{ t.status }}">{{ t.status|upper }}</span>
+                        </div>
+                        {% if request.user.type == "student" and t.status == "pending" %}
+                        <form class="mt-3" action="{% url 'task-finish' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="tid" value="{{ t.id }}">
+                            <button type="submit" class="btn btn-primary btn-block">Mark Done</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

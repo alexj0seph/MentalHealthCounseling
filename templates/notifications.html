@@ -1,0 +1,27 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <h1 class="mb-4">Notifications</h1>
+        <div class="row">
+            {% for n in notifications %}
+            {% if not n.cleared %}
+            <div class="col-md-12 text">
+                <p class="d-inline">{{ n.text }}<span class="ml-3 small">{{ n.date.date }}</span></p>
+                <form class="d-inline" action="{% url 'notify-clear' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="nid" value="{{ n.id }}">
+                    <button type="submit" class="confirm close" value="×">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

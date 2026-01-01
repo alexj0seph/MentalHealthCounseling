@@ -1,0 +1,80 @@
+{% extends 'layout/base.html' %}
+
+{% block head %}
+    <style>
+    .chart-container {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        width: 100%;
+        height: 200px;
+        margin: 20px;
+        overflow-x: scroll;
+    }
+    </style>
+
+{% endblock %}
+
+{% block content %}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <section class="ftco-section bg-light">
+        <div class="container">
+            <h1 class="mb-4">Student login data</h1>
+            <div class="row">
+                {% for student, data in student_data.items %}
+                <div class="col-md-6">
+                    <div class="staff">
+                        <h2 class="mb-0 ml-3"><a href="{% url 'user' student %}">{{ data.name }}</a></h2>
+                        <p class="ml-3">@{{ student }}</p>
+                        <div class="chart-container">
+                            <canvas id="loginChart_{{ forloop.counter }}"></canvas>
+                        </div>
+                    </div>
+
+                    <script>
+                    ctx = document.getElementById('loginChart_{{ forloop.counter }}').getContext('2d');
+                    labels = {{ data.dates|safe }};
+                    dataValues = {{ data.login_counts|safe }};
+                    loginChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Number of Logins',
+                                data: dataValues,
+                                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Date'
+                                    },
+                                    ticks: {
+                                        autoSkip: true,
+                                        maxTicksLimit: 20
+                                    }
+                                },
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Login Count'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    </script>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

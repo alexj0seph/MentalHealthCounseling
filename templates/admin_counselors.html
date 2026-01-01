@@ -1,0 +1,49 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+    <section class="ftco-section bg-light">
+        <div class="container">
+            <h1 class="mb-4">Counselors</h1>
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">First Name</th>
+                        <th scope="col">Last Name</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in counselors %}
+                    <tr>
+                        <th scope="row">
+                            {{ forloop.counter }}
+                            <form class="d-inline" action="{% url 'delete-user' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="id" value="{{ c.id }}">
+                                <input class="confirm btn btn-danger btn-sm" type="submit" value="Delete"></a>
+                            </form>
+                        </th>
+                        <td>{{ c.email }}</td>
+                        <td>{{ c }}</td>
+                        <td>{{ c.first_name }}</td>
+                        <td>{{ c.last_name }}</td>
+                        <td>
+                             <form action="{% url 'counsel-approve' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="cid" value="{{ c.id }}">
+                                <span>{% if c.approved %}Approved{% else %}Rejected{% endif %}</span>
+                                <button type="submit" class="btn btn-{% if c.approved %}danger{% else %}success{% endif %} btn-sm">{% if c.approved %}Reject{% else %}Approve{% endif %}
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+{% endblock %}

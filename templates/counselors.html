@@ -1,0 +1,29 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <h1 class="mb-4">Counselors</h1>
+        <div class="row">
+            {% for c in counselors %}
+            <div class="col-md-6 col-lg-3">
+                <div class="staff">
+                    <div class="img-wrap d-flex align-items-stretch">
+                        <div class="img align-self-stretch" style="background-image: url({{ c.pic.url }});"></div>
+                    </div>
+                    <div class="text pt-3 px-3 pb-4 text-center">
+                        <h3>{{ c.first_name|capfirst }} {{ c.last_name|capfirst }}</h3>
+                        <div class="faded">
+                            <p>I am an ambitious workaholic, but apart from that, pretty simple person</p>
+                        </div>
+                        <a href="{% url 'book' %}?cid={{ c.id }}" class="btn btn-primary btn-block">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

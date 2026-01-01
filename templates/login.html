@@ -1,0 +1,30 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container" style='max-width: 500px'>
+        <div class="contact-wrap w-100 p-md-5 p-4">
+            <h3 class="text-center mb-4">Login</h3>
+            <form action="{% url 'login' %}" method="post" class="contactForm">
+                {% csrf_token %}
+                <div class="row">
+                    {% for field in form %}
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            {{ field }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input type="submit" value="Login" class="btn btn-primary btn-block">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light" id="ftco-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">Smart Counselor</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="ftco-nav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                {% if request.user.is_authenticated %}
+                <li class="nav-item"><a href="{% url 'bookings' %}" class="nav-link">Bookings</a></li>
+                <li class="nav-item"><a href="{% url 'tasks' %}" class="nav-link">Tasks</a></li>
+                <li class="nav-item"><a href="{% url 'chat_page' %}" class="nav-link">ChatBot</a></li>
+                {% if request.user.is_superuser or request.user.type == "student" %}
+                <li class="nav-item"><a href="{% url 'counselors' %}" class="nav-link">Counselors</a></li>
+                {% elif request.user.type == "student" %}
+                {% else %}
+                <li class="nav-item"><a href="{% url 'students' %}" class="nav-link">Students</a></li>
+                {% endif %}
+
+                {% if request.user.is_superuser or request.user.type == "counselor" %}
+                <li class="nav-item"><a href="{% url 'moods' %}" class="nav-link">Mood Data</a></li>
+                {% if request.user.type == "counselor" %}
+                <li class="nav-item">
+                    <a href="{% url 'notifications' %}" class="nav-link">🔔
+                        {% if request.notify %}
+                        <span style="color: red">!<span>
+                        {% endif %}
+                    </a>
+                </li>
+                {% endif %}
+                {% endif %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" rol>
+                        {{ request.user }}
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        {% if not request.user.is_superuser %}
+                        <a class="dropdown-item" href="{% url 'user' %}">Profile</a>
+                        <a class="dropdown-item" href="{% url 'settings' %}">Settings</a>
+                        <div class="dropdown-divider"></div>
+                        {% endif %}
+                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                    </div>
+                </li>
+                {% else %}
+                <li class="nav-item"><a href="{% url 'register' %}?type=c" class="nav-link">Counselor Registration</a></li>
+                <li class="nav-item"><a href="{% url 'register' %}?type=s" class="nav-link">User Registration</a></li>
+                <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,28 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container" style='max-width: 500px'>
+        <div class="contact-wrap w-100 p-md-5 p-4">
+            <h3 class="title">Settings</h3>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                    <img class="ml-3 mb-2 circlepic" src="{{ request.user.pic.url }}" width=200>
+                    {% for field in form %}
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            {{ field.label_tag }}
+                            {{ field }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <input type="submit" value="Save" class="btn btn-primary btn-block">
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
